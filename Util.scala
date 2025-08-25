@@ -16,7 +16,7 @@ object Util {
   def probs(xs: Array[Double]): Array[Double] = {
     val n = xs.length.toDouble
     val freq: Map[Double, Double] =
-      xs.groupBy(identity).view.mapValues(_.length.toDouble / n).toMap
+      xs.groupBy(identity).map { case (k, v) => k -> (v.length.toDouble / n) }
     xs.map(freq) // probability for each position, matching input order
   }
 
